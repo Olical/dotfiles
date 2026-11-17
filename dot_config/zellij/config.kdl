@@ -27,6 +27,13 @@ keybinds clear-defaults=true {
         bind "s" { NewPane "stacked"; SwitchToMode "normal"; }
         bind "w" { ToggleFloatingPanes; SwitchToMode "normal"; }
         bind "z" { TogglePaneFrames; SwitchToMode "normal"; }
+        bind ";" { FocusLastPane; }
+        bind "a" { NewFloatingPane; SwitchToMode "normal"; }
+        bind "g" { IgnorePaneOutput; SwitchToMode "normal"; }
+        bind "Shift s" { ToggleStackListOrientation; SwitchToMode "normal"; }
+        bind "u" { MutePane; SwitchToMode "normal"; }
+        bind "v" { WatchPane; SwitchToMode "normal"; }
+        bind "Shift z" { ToggleBars; SwitchToMode "normal"; }
     }
     tab {
         bind "left" { GoToPreviousTab; }
@@ -55,6 +62,9 @@ keybinds clear-defaults=true {
         bind "Ctrl t" { SwitchToMode "normal"; }
         bind "x" { CloseTab; SwitchToMode "normal"; }
         bind "tab" { ToggleTab; }
+        bind "space" { NextSwapLayout; }
+        bind "Shift space" { PreviousSwapLayout; }
+        bind "u" { MuteTab; SwitchToMode "normal"; }
     }
     resize {
         bind "left" { Resize "Increase left"; }
@@ -99,6 +109,10 @@ keybinds clear-defaults=true {
         bind "Alt k" { MoveFocus "up"; SwitchToMode "normal"; }
         bind "Alt l" { MoveFocusOrTab "right"; SwitchToMode "normal"; }
         bind "s" { SwitchToMode "entersearch"; SearchInput 0; }
+        bind "[" { ScrollToPreviousPrompt; }
+        bind "]" { ScrollToNextPrompt; }
+        bind "c" { CopyLastCommandOutput; SwitchToMode "normal"; }
+        bind "m" { SelectCommandAtScrollPosition; }
     }
     search {
         bind "c" { SearchToggleOption "CaseSensitivity"; }
@@ -151,6 +165,16 @@ keybinds clear-defaults=true {
             }
             SwitchToMode "normal"
         }
+        bind "left" { GoToPreviousSession; SwitchToMode "normal"; }
+        bind "right" { GoToNextSession; SwitchToMode "normal"; }
+        bind "[" { FocusGuestSession; SwitchToMode "normal"; }
+        bind "]" { FocusHostSession; SwitchToMode "normal"; }
+        bind "f" { ToggleHostFullscreen; SwitchToMode "normal"; }
+        bind "i" { ToggleSessionCard; SwitchToMode "normal"; }
+        bind "n" { GoToNextAttention; SwitchToMode "normal"; }
+        bind "r" { SwitchToMode "renamesession"; SessionNameInput 0; }
+        bind "u" { MuteSession; SwitchToMode "normal"; }
+        bind "tab" { ToggleSession; SwitchToMode "normal"; }
     }
     shared_except "locked" {
         bind "Alt +" { Resize "Increase"; }
@@ -262,6 +286,10 @@ keybinds clear-defaults=true {
         bind "o" { FocusNextPane; }
         bind "p" { GoToPreviousTab; SwitchToMode "normal"; }
         bind "z" { ToggleFocusFullscreen; SwitchToMode "normal"; }
+    }
+    renamesession {
+        bind "Ctrl c" { SwitchToMode "normal"; }
+        bind "esc" { UndoRenameSession; SwitchToMode "session"; }
     }
 }
 
