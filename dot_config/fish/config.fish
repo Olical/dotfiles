@@ -63,7 +63,7 @@ function y
     rm -f -- "$tmp"
 end
 
-if status is-interactive; and not set -q ZELLIJ; and command -q zellij
+if status is-interactive; and test -t 0; and test -t 1; and not set -q ZELLIJ; and command -q zellij
     # Remove exited sessions whose serialized layout has no recoverable panes —
     # attaching to one of those would instant-exit and close this terminal.
     zellij_gc_empty
